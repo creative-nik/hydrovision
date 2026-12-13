@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HydroVision — Environmental Intelligence Platform</title>
+<meta name="description" content="Enterprise-grade water quality monitoring, GIS analytics, and environmental intelligence platform for hydrology institutes and government agencies."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230B84F3'/><stop offset='100%25' stop-color='%2300C2FF'/></linearGradient></defs><path d='M16 3 C11 10,7 15,7 20 C7 26,11 30,16 30 C21 30,25 26,25 20 C25 15,21 10,16 3Z' fill='url(%23g)'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/design.css"/>
+<link rel="stylesheet" href="css/landing.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LOADING SPLASH
+══════════════════════════════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-content">
+    <div class="splash-logo">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B84F3"/>
+            <stop offset="100%" stop-color="#00C2FF"/>
+          </linearGradient>
+        </defs>
+        <path d="M28 4C20 16,10 22,10 34C10 44,18 52,28 52C38 52,46 44,46 34C46 22,36 16,28 4Z" fill="url(#lg1)"/>
+        <ellipse cx="22" cy="26" rx="4" ry="6" fill="rgba(255,255,255,0.35)"/>
+      </svg>
+    </div>
+    <div class="splash-name">HydroVision</div>
+    <div class="splash-tagline">Environmental Intelligence Platform</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    <div class="splash-status" id="splash-status">Initializing systems…</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════════════════════════ -->
+<div id="landing-page">
+
+  <!-- NAV -->
+  <nav class="landing-nav" id="landing-nav">
+    <div class="ln-brand" onclick="showView('landing')">
+      <svg width="32" height="32" viewBox="0 0 56 56" fill="none">
+        <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B84F3"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs>
+        <path d="M28 4C20 16,10 22,10 34C10 44,18 52,28 52C38 52,46 44,46 34C46 22,36 16,28 4Z" fill="url(#lg2)"/>
+        <ellipse cx="22" cy="26" rx="4" ry="6" fill="rgba(255,255,255,0.35)"/>
+      </svg>
+      <span class="ln-brand-name">HydroVision</span>
+      <span class="ln-brand-badge">ENTERPRISE</span>
+    </div>
+    <div class="ln-links">
+      <a href="#features" class="ln-link">Platform</a>
+      <a href="#analytics" class="ln-link">Analytics</a>
+      <a href="#monitoring" class="ln-link">Monitoring</a>
+      <a href="#about" class="ln-link">About</a>
+    </div>
+    <div class="ln-actions">
+      <button class="btn-ghost" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+      <button class="btn-outline-sm" onclick="showView('dashboard')">Sign In</button>
+      <button class="btn-primary-sm" onclick="showView('dashboard')">Launch Dashboard <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Environmental Intelligence · Real-Time Monitoring · GIS Analytics</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line">The Future of</span>
+        <span class="title-line title-gradient">Water Intelligence</span>
+      </h1>
+      <p class="hero-subtitle">
+        Enterprise-grade environmental monitoring platform for hydrology institutes,
+        government agencies, and scientific organizations. AI-powered insights.
+        Real-time GIS analytics. Scientific precision.
+      </p>
+      <div class="hero-ctas">
+        <button class="cta-primary" onclick="showView('dashboard')">
+          <i class="fas fa-tachometer-alt"></i>
+          Launch Dashboard
+        </button>
+        <button class="cta-secondary" onclick="showView('map')">
+          <i class="fas fa-map-marked-alt"></i>
+          Explore GIS Map
+        </button>
+        <button class="cta-ghost" onclick="showView('monitoring')">
+          <i class="fas fa-satellite-dish"></i>
+          Live Monitoring
+        </button>
+      </div>
+      <!-- Live metrics strip -->
+      <div class="hero-metrics">
+        <div class="hm-card">
+          <div class="hm-value" data-count="2847">0</div>
+          <div class="hm-label">Active Stations</div>
+          <div class="hm-live"><span class="pulse-dot"></span>LIVE</div>
+        </div>
+        <div class="hm-divider"></div>
+        <div class="hm-card">
+          <div class="hm-value" data-count="412">0</div>
+          <div class="hm-label">Water Bodies</div>
+          <div class="hm-live"><span class="pulse-dot"></span>LIVE</div>
+        </div>
+        <div class="hm-divider"></div>
+        <div class="hm-card">
+          <div class="hm-value" data-count="18943">0</div>
+          <div class="hm-label">Sensor Feeds / Day</div>
+          <div class="hm-live"><span class="pulse-dot"></span>LIVE</div>
+        </div>
+        <div class="hm-divider"></div>
+        <div class="hm-card">
+          <div class="hm-value hm-alert" data-count="7">0</div>
+          <div class="hm-label">Active Alerts</div>
+          <div class="hm-live alert"><span class="pulse-dot red"></span>CRITICAL</div>
+        </div>
+        <div class="hm-divider"></div>
+        <div class="hm-card">
+          <div class="hm-value hm-good">78.4</div>
+          <div class="hm-label">Avg. WQI</div>
+          <div class="hm-badge good">Good</div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <div class="section-eyebrow">Core Capabilities</div>
+      <h2 class="section-title">Everything You Need for<br/><span class="text-gradient">Environmental Intelligence</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fc-primary" onclick="showView('map')">
+        <div class="fc-glow"></div>
+        <div class="fc-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h3>GIS Intelligence</h3>
+        <p>Interactive geospatial mapping with watershed overlays, pollution heatmaps, and real-time sensor visualization.</p>
+        <div class="fc-tags"><span>Leaflet</span><span>Vector Tiles</span><span>Heatmaps</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="feature-card" onclick="showView('dashboard')">
+        <div class="fc-icon cyan"><i class="fas fa-chart-line"></i></div>
+        <h3>Real-Time Analytics</h3>
+        <p>Advanced time-series analysis, anomaly detection, and AI-powered forecasting for all water quality parameters.</p>
+        <div class="fc-tags"><span>Chart.js</span><span>AI Insights</span><span>Forecasting</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="feature-card" onclick="showView('monitoring')">
+        <div class="fc-icon emerald"><i class="fas fa-satellite-dish"></i></div>
+        <h3>Sensor Network</h3>
+        <p>Manage 2,847+ monitoring stations with real-time health tracking, calibration schedules, and automated alerts.</p>
+        <div class="fc-tags"><span>IoT</span><span>SCADA</span><span>Telemetry</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="feature-card" onclick="showView('alerts')">
+        <div class="fc-icon amber"><i class="fas fa-bell"></i></div>
+        <h3>Smart Alerts</h3>
+        <p>ML-powered contamination prediction, threshold alerts, and automated regulatory compliance reporting.</p>
+        <div class="fc-tags"><span>ML Models</span><span>WFD</span><span>INSPIRE</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="feature-card" onclick="showView('analytics')">
+        <div class="fc-icon purple"><i class="fas fa-brain"></i></div>
+        <h3>AI Assistant</h3>
+        <p>Contextual environmental AI that explains anomalies, generates scientific reports, and recommends actions.</p>
+        <div class="fc-tags"><span>LLM</span><span>NLP</span><span>Reports</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon rose"><i class="fas fa-file-export"></i></div>
+        <h3>Reporting Engine</h3>
+        <p>Generate WFD-compliant scientific reports, INSPIRE metadata, and regulatory submissions automatically.</p>
+        <div class="fc-tags"><span>WFD</span><span>PDF</span><span>INSPIRE</span></div>
+        <div class="fc-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS PREVIEW -->
+  <section class="analytics-section" id="analytics">
+    <div class="analytics-inner">
+      <div class="analytics-left">
+        <div class="section-eyebrow">Advanced Analytics</div>
+        <h2 class="section-title">Scientific-Grade<br/><span class="text-gradient">Data Intelligence</span></h2>
+        <p class="section-text">Monitor 48+ water quality parameters with millisecond precision. From dissolved oxygen to heavy metal concentrations — every data point captured, analyzed, and visualized in real-time.</p>
+        <div class="param-list">
+          <div class="param-item good"><span class="pi-dot"></span><span class="pi-name">Dissolved Oxygen</span><span class="pi-val">9.6 mg/L</span></div>
+          <div class="param-item warn"><span class="pi-dot"></span><span class="pi-name">Turbidity</span><span class="pi-val">4.8 NTU</span></div>
+          <div class="param-item good"><span class="pi-dot"></span><span class="pi-name">pH Level</span><span class="pi-val">7.82</span></div>
+          <div class="param-item danger"><span class="pi-dot"></span><span class="pi-name">Iron (Fe)</span><span class="pi-val">2.84 mg/L</span></div>
+          <div class="param-item good"><span class="pi-dot"></span><span class="pi-name">Conductivity</span><span class="pi-val">290 µS/cm</span></div>
+        </div>
+        <button class="btn-primary-sm mt-24" onclick="showView('dashboard')">View Full Dashboard <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="analytics-right">
+        <div class="analytics-card">
+          <div class="ac-header">
+            <span class="ac-title"><i class="fas fa-wave-square"></i> Real-Time DO Monitoring</span>
+            <span class="ac-live"><span class="pulse-dot small"></span>LIVE</span>
+          </div>
+          <canvas id="landing-chart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONITORING SECTION -->
+  <section class="monitoring-section" id="monitoring">
+    <div class="section-header">
+      <div class="section-eyebrow">Monitoring Network</div>
+      <h2 class="section-title">Global Sensor Network<br/><span class="text-gradient">Always Online</span></h2>
+    </div>
+    <div class="monitoring-stats">
+      <div class="ms-card">
+        <div class="ms-icon"><i class="fas fa-satellite-dish"></i></div>
+        <div class="ms-number" data-count="2847">2,847</div>
+        <div class="ms-label">Active Stations</div>
+        <div class="ms-bar"><div class="ms-fill" style="width:94%"></div></div>
+        <div class="ms-sub">94% online</div>
+      </div>
+      <div class="ms-card">
+        <div class="ms-icon cyan"><i class="fas fa-tint"></i></div>
+        <div class="ms-number">412</div>
+        <div class="ms-label">Water Bodies</div>
+        <div class="ms-bar"><div class="ms-fill cyan" style="width:78%"></div></div>
+        <div class="ms-sub">78% good status</div>
+      </div>
+      <div class="ms-card">
+        <div class="ms-icon emerald"><i class="fas fa-database"></i></div>
+        <div class="ms-number">1.8 TB</div>
+        <div class="ms-label">Data Collected</div>
+        <div class="ms-bar"><div class="ms-fill emerald" style="width:60%"></div></div>
+        <div class="ms-sub">2025 total</div>
+      </div>
+      <div class="ms-card">
+        <div class="ms-icon amber"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="ms-number">7</div>
+        <div class="ms-label">Active Alerts</div>
+        <div class="ms-bar"><div class="ms-fill amber" style="width:12%"></div></div>
+        <div class="ms-sub">Critical threshold</div>
+      </div>
+    </div>
+    <div class="launch-platform">
+      <div class="lp-inner">
+        <div class="lp-text">
+          <h3>Ready to start monitoring?</h3>
+          <p>Access the full environmental intelligence platform with real-time data, GIS maps, and AI analytics.</p>
+        </div>
+        <div class="lp-actions">
+          <button class="cta-primary" onclick="showView('dashboard')"><i class="fas fa-rocket"></i> Enter Platform</button>
+          <button class="cta-secondary" onclick="showView('map')"><i class="fas fa-map"></i> Open GIS Map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="landing-footer" id="about">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="ln-brand">
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B84F3"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs><path d="M28 4C20 16,10 22,10 34C10 44,18 52,28 52C38 52,46 44,46 34C46 22,36 16,28 4Z" fill="url(#lg3)"/></svg>
+          <span class="ln-brand-name">HydroVision</span>
+        </div>
+        <p>Enterprise environmental intelligence for hydrology institutes, ministries, and scientific organizations worldwide.</p>
+        <div class="footer-badges">
+          <span class="f-badge">WFD Compliant</span>
+          <span class="f-badge">INSPIRE Ready</span>
+          <span class="f-badge">ISO 9001</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col"><h4>Platform</h4><a href="#" onclick="showView('dashboard')">Dashboard</a><a href="#" onclick="showView('map')">GIS Map</a><a href="#" onclick="showView('monitoring')">Monitoring</a><a href="#" onclick="showView('analytics')">Analytics</a></div>
+        <div class="fl-col"><h4>Science</h4><a href="#">WFD Framework</a><a href="#">INSPIRE Directive</a><a href="#">Data Standards</a><a href="#">Methodology</a></div>
+        <div class="fl-col"><h4>Organization</h4><a href="#">UHMR</a><a href="#">Ministry of Environment</a><a href="#">EU Water Policy</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HydroVision Environmental Intelligence. All rights reserved.</span>
+      <span>Built for scientific excellence · WFD 2000/60/EC · INSPIRE Directive</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PLATFORM APP
+══════════════════════════════════════════════════════════════ -->
+<div id="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-logo" onclick="showView('landing')">
+      <svg width="28" height="28" viewBox="0 0 56 56" fill="none"><defs><linearGradient id="lg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B84F3"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs><path d="M28 4C20 16,10 22,10 34C10 44,18 52,28 52C38 52,46 44,46 34C46 22,36 16,28 4Z" fill="url(#lg4)"/><ellipse cx="22" cy="26" rx="3.5" ry="5" fill="rgba(255,255,255,0.35)"/></svg>
+      <span class="sl-name">HydroVision</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sn-section">MAIN</div>
+      <a class="sn-item active" data-view="dashboard" onclick="showView('dashboard')"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span><div class="sn-tooltip">Dashboard</div></a>
+      <a class="sn-item" data-view="map" onclick="showView('map')"><i class="fas fa-map-marked-alt"></i><span>GIS Map</span><div class="sn-tooltip">GIS Map</div></a>
+      <a class="sn-item" data-view="monitoring" onclick="showView('monitoring')"><i class="fas fa-satellite-dish"></i><span>Monitoring</span><span class="sn-badge">84</span><div class="sn-tooltip">Monitoring</div></a>
+      <a class="sn-item" data-view="analytics" onclick="showView('analytics')"><i class="fas fa-chart-line"></i><span>Analytics</span><div class="sn-tooltip">Analytics</div></a>
+      <div class="sn-section">MANAGEMENT</div>
+      <a class="sn-item" data-view="stations" onclick="showView('stations')"><i class="fas fa-broadcast-tower"></i><span>Stations</span><div class="sn-tooltip">Stations</div></a>
+      <a class="sn-item" data-view="alerts" onclick="showView('alerts')"><i class="fas fa-bell"></i><span>Alerts</span><span class="sn-badge red">7</span><div class="sn-tooltip">Alerts</div></a>
+      <a class="sn-item" data-view="reports" onclick="showView('reports')"><i class="fas fa-file-alt"></i><span>Reports</span><div class="sn-tooltip">Reports</div></a>
+      <a class="sn-item" data-view="wfd" onclick="showView('wfd')"><i class="fas fa-water"></i><span>WFD Status</span><div class="sn-tooltip">WFD Status</div></a>
+      <div class="sn-section">TOOLS</div>
+      <a class="sn-item" onclick="toggleAI()"><i class="fas fa-brain"></i><span>AI Assistant</span><div class="sn-tooltip">AI Assistant</div></a>
+      <a class="sn-item" onclick="toggleTheme()"><i class="fas fa-adjust"></i><span>Theme</span><div class="sn-tooltip">Toggle Theme</div></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sb-user">
+        <div class="sb-avatar">EA</div>
+        <div class="sb-info"><div class="sb-name">Dr. E. Angjela</div><div class="sb-role">Senior Analyst</div></div>
+        <i class="fas fa-cog sb-cog"></i>
+      </div>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" id="sb-toggle"><i class="fas fa-chevron-left" id="sb-toggle-icon"></i></button>
+  </aside>
+
+  <!-- MAIN WRAPPER (topbar + content) -->
+  <div class="main-wrapper">
+  <!-- TOP NAVBAR -->
+  <header class="topbar" id="topbar">
+    <div class="tb-left">
+      <div class="tb-breadcrumb" id="tb-breadcrumb">
+        <span>HydroVision</span><i class="fas fa-chevron-right"></i><span id="current-view-label">Dashboard</span>
+      </div>
+      <div class="tb-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search stations, parameters, basins…" id="global-search" oninput="handleGlobalSearch(this.value)"/>
+        <div id="search-dropdown"></div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-time" id="tb-time"></div>
+      <button class="tb-btn" onclick="toggleTheme()" title="Toggle Theme"><i class="fas fa-moon" id="tb-theme-icon"></i></button>
+      <button class="tb-btn notif-btn" onclick="showView('alerts')" title="Alerts">
+        <i class="fas fa-bell"></i><span class="notif-count">7</span>
+      </button>
+      <button class="tb-btn" onclick="toggleAI()" title="AI Assistant"><i class="fas fa-brain"></i></button>
+      <div class="tb-user" onclick="showView('dashboard')">
+        <div class="tb-avatar">EA</div>
+        <div class="tb-uinfo"><div>Dr. E. Angjela</div><div class="tb-urole">Senior Environmental Analyst</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content" id="main-content">
+
+    <!-- ═══ DASHBOARD VIEW ═══ -->
+    <div class="view active" id="view-dashboard">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Environmental Dashboard</h1>
+          <p class="view-subtitle">Real-time overview of water quality across all monitoring networks · <span id="dash-date"></span></p>
+        </div>
+        <div class="view-actions">
+          <select class="filter-select" id="dash-basin">
+            <option value="all">All Basins</option>
+            <option value="vardar">Vardar</option>
+            <option value="blackdrim">Black Drim</option>
+            <option value="strumica">Strumica</option>
+          </select>
+          <button class="btn-action" onclick="refreshDashboard()"><i class="fas fa-sync-alt"></i> Refresh</button>
+          <button class="btn-primary-sm" onclick="showView('reports')"><i class="fas fa-download"></i> Export</button>
+        </div>
+      </div>
+
+      <!-- KPI ROW -->
+      <div class="kpi-row" id="kpi-row"></div>
+
+      <!-- MAIN GRID -->
+      <div class="dash-grid">
+        <!-- WQI GAUGE -->
+        <div class="dash-card span-1" id="wqi-card">
+          <div class="card-header">
+            <span class="card-title"><i class="fas fa-tachometer-alt"></i> Water Quality Index</span>
+            <span class="card-badge good">Good</span>
+          </div>
+          <div class="gauge-container">
+            <canvas id="gauge-canvas" width="260" height="160"></canvas>
+            <div class="gauge-center">
+              <div class="gauge-val" id="gauge-val">78.4</div>
+              <div class="gauge-label">WQI Score</div>
+            </div>
+          </div>
+          <div class="gauge-legend">
+            <span class="gl-item bad">0–25 Bad</span>
+            <span class="gl-item warn">25–50 Poor</span>
+            <span class="gl-item mod">50–75 Moderate</span>
+            <span class="gl-item good">75–100 Good</span>
+          </div>
+        </div>
+
+        <!-- PARAMETER GRID -->
+        <div class="dash-card span-2" id="params-card">
+          <div class="card-header">
+            <span class="card-title"><i class="fas fa-flask"></i> Key Parameters</span>
+            <span class="card-sub">Vrutok · Vardar — March 2025</span>
+          </div>
+          <div class="params-grid" id="params-grid"></div>
+        </div>
+
+        <!-- DO TREND CHART -->
+        <div class="dash-card span-3" id="do-chart-card">
+          <div class="card-header">
+            <span class="card-title"><i class="fas fa-chart-area"></i> Dissolved Oxygen Trend</span>
+            <div class="card-controls">
+              <button class="cc-btn active" onclick="setDORange(this,'7d')">7D</button>
+              <button class="cc-btn" onclick="setDORange(this,'30d')">30D</button>
+              <button class="cc-btn" onclick="setDORange(this,'90d')">90D</button>
+              <button class="cc-btn" onclick="setDORange(this,'1y')">1Y</button>
+            </div>
+          </div>
+          <div class="chart-wrap" style="height:240px;"><canvas id="do-chart"></canvas></div>
+        </div>
+
+        <!-- ALERTS WIDGET -->
+        <div class="dash-card span-1" id="alerts-widget">
+          <div class="card-header">
+            <span class="card-title"><i class="fas fa-exclamation-triangle"></i> Live Alerts</span>
+            <span class="alert-count">7</span>
+          </div>
+          <div class="alerts-feed" id="alerts-feed"></div>
+          <button class="btn-link" onclick="showView('alerts')">View all alerts <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- PARAMETER RADAR -->
+        <div class="dash-card span-1">
+          <div class="card-header"><span class="card-title"><i class="fas fa-chart-radar"></i> WFD Status Radar</span></div>
+          <div class="chart-wrap" style="height:220px;"><canvas id="radar-chart"></canvas></div>
+        </div>
+
+        <!-- STATUS DISTRIBUTION -->
+        <div class="dash-card span-1">
+          <div class="card-header"><span class="card-title"><i class="fas fa-chart-pie"></i> Ecological Status</span></div>
+          <div class="chart-wrap" style="height:220px;"><canvas id="eco-chart"></canvas></div>
+        </div>
+
+        <!-- METALS CHART -->
+        <div class="dash-card span-2">
+          <div class="card-header">
+            <span class="card-title"><i class="fas fa-atom"></i> Heavy Metal Concentrations</span>
+            <span class="card-sub">vs. EQS Limits (mg/L)</span>
+          </div>
+          <div class="chart-wrap" style="height:220px;"><canvas id="metals-chart"></canvas></div>
+        </div>
+
+        <!-- STATION HEALTH -->
+        <div class="dash-card span-1">
+          <div class="card-header"><span class="card-title"><i class="fas fa-heartbeat"></i> Station Health</span></div>
+          <div class="health-rings" id="health-rings"></div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="dash-card span-2">
+          <div class="card-header"><span class="card-title"><i class="fas fa-history"></i> Recent Measurements</span><button class="btn-link" onclick="showView('monitoring')">See all</button></div>
+          <div class="activity-table" id="activity-table"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MAP VIEW ═══ -->
+    <div class="view" id="view-map">
+      <div class="map-toolbar">
+        <div class="mt-left">
+          <button class="mt-btn active" onclick="setMapLayer(this,'all')">All Stations</button>
+          <button class="mt-btn" onclick="setMapLayer(this,'sw')">Surface Water</button>
+          <button class="mt-btn" onclick="setMapLayer(this,'gw')">Groundwater</button>
+          <button class="mt-btn" onclick="setMapLayer(this,'alert')">Alerts Only</button>
+        </div>
+        <div class="mt-center">
+          <input class="mt-search" type="text" placeholder="Search location or station…" oninput="filterMapStations(this.value)"/>
+        </div>
+        <div class="mt-right">
+          <button class="mt-btn-icon" onclick="toggleHeatmap()" title="Heatmap"><i class="fas fa-fire-alt"></i></button>
+          <button class="mt-btn-icon" onclick="toggleClusters()" title="Clustering"><i class="fas fa-layer-group"></i></button>
+          <button class="mt-btn-icon" onclick="map.setView([41.6086,21.7453],8)" title="Home"><i class="fas fa-home"></i></button>
+          <button class="mt-btn-icon" title="Fullscreen" onclick="toggleMapFullscreen()"><i class="fas fa-expand"></i></button>
+        </div>
+      </div>
+      <div id="main-map"></div>
+      <!-- Map side panel -->
+      <div class="map-panel" id="map-panel">
+        <div class="mp-header">
+          <span id="mp-title">Layer Controls</span>
+          <button class="mp-close" onclick="document.getElementById('map-panel').classList.remove('open')"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mp-content" class="mp-content"></div>
+      </div>
+      <!-- Map legend -->
+      <div class="map-legend">
+        <div class="ml-title">WFD Status</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#0B84F3"></div>High</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#14B86E"></div>Good</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#F5C842"></div>Moderate</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#F97316"></div>Poor</div>
+        <div class="ml-item"><div class="ml-dot" style="background:#EF4444"></div>Bad</div>
+      </div>
+    </div>
+
+    <!-- ═══ MONITORING VIEW ═══ -->
+    <div class="view" id="view-monitoring">
+      <div class="view-header">
+        <div><h1 class="view-title">Live Monitoring</h1><p class="view-subtitle">Real-time sensor feeds across all monitoring networks</p></div>
+        <div class="view-actions">
+          <select class="filter-select"><option>All Parameters</option><option>pH</option><option>DO</option><option>Turbidity</option></select>
+          <button class="btn-action" onclick="refreshMonitoring()"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+      </div>
+      <div id="monitoring-content"></div>
+    </div>
+
+    <!-- ═══ ANALYTICS VIEW ═══ -->
+    <div class="view" id="view-analytics">
+      <div class="view-header">
+        <div><h1 class="view-title">Advanced Analytics</h1><p class="view-subtitle">Time-series analysis, anomaly detection, and predictive insights</p></div>
+        <div class="view-actions">
+          <select class="filter-select" id="analytics-station"><option>Vrutok · Vardar</option><option>Skopje · Vardar</option><option>Ohrid · Black Drim</option></select>
+          <select class="filter-select" id="analytics-period"><option>Last 12 months</option><option>2024</option><option>2023</option></select>
+          <button class="btn-primary-sm" onclick="exportAnalytics()"><i class="fas fa-download"></i> Export</button>
+        </div>
+      </div>
+      <div id="analytics-content"></div>
+    </div>
+
+    <!-- ═══ STATIONS VIEW ═══ -->
+    <div class="view" id="view-stations">
+      <div class="view-header">
+        <div><h1 class="view-title">Station Management</h1><p class="view-subtitle">Monitor, configure, and maintain the sensor network</p></div>
+        <div class="view-actions">
+          <input class="filter-input" type="text" placeholder="Search stations…" oninput="filterStations(this.value)" id="station-search"/>
+          <select class="filter-select" id="station-basin-filter"><option>All Basins</option><option>Vardar</option><option>Black Drim</option><option>Strumica</option></select>
+          <button class="btn-action" onclick="openCompareModal()"><i class="fas fa-columns"></i> Compare</button>
+          <button class="btn-primary-sm"><i class="fas fa-plus"></i> Add Station</button>
+        </div>
+      </div>
+      <div id="stations-content"></div>
+    </div>
+
+    <!-- ═══ ALERTS VIEW ═══ -->
+    <div class="view" id="view-alerts">
+      <div class="view-header">
+        <div><h1 class="view-title">Alert Center</h1><p class="view-subtitle">Real-time notifications and environmental hazard management</p></div>
+        <div class="view-actions">
+          <button class="btn-danger-sm"><i class="fas fa-times-circle"></i> Clear All</button>
+          <button class="btn-primary-sm"><i class="fas fa-filter"></i> Filter</button>
+        </div>
+      </div>
+      <div id="alerts-content"></div>
+    </div>
+
+    <!-- ═══ REPORTS VIEW ═══ -->
+    <div class="view" id="view-reports">
+      <div class="view-header">
+        <div><h1 class="view-title">Reports & Export</h1><p class="view-subtitle">Generate WFD-compliant scientific reports and regulatory submissions</p></div>
+      </div>
+      <div id="reports-content"></div>
+    </div>
+
+    <!-- ═══ WFD STATUS VIEW ═══ -->
+    <div class="view" id="view-wfd">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">WFD Ecological Status</h1>
+          <p class="view-subtitle">Water Framework Directive 2000/60/EC — Ecological &amp; Chemical Classification of Water Bodies</p>
+        </div>
+        <div class="view-actions">
+          <select class="filter-select" id="wfd-basin-filter" onchange="filterWFDTable()">
+            <option value="all">All Basins</option>
+            <option value="Vardar">Vardar</option>
+            <option value="Black Drim">Black Drim</option>
+            <option value="Strumica">Strumica</option>
+            <option value="Bregalnica">Bregalnica</option>
+            <option value="Crna">Crna / Pelagonija</option>
+            <option value="Pčinja">Pčinja</option>
+          </select>
+          <select class="filter-select" id="wfd-status-filter" onchange="filterWFDTable()">
+            <option value="all">All Statuses</option>
+            <option value="High">High</option>
+            <option value="Good">Good</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Poor">Poor</option>
+            <option value="Bad">Bad</option>
+          </select>
+          <button class="btn-action" onclick="printCurrentView()"><i class="fas fa-print"></i> Print</button>
+          <button class="btn-primary-sm" onclick="showToast('WFD report export initiated…','info')"><i class="fas fa-file-download"></i> Export WFD Report</button>
+        </div>
+      </div>
+      <div id="wfd-content"></div>
+    </div>
+
+  </main>
+  </div><!-- end .main-wrapper -->
+
+</div>
+
+<!-- ════════════ AI ASSISTANT PANEL ════════════ -->
+<div id="ai-panel" class="ai-panel">
+  <div class="ai-header">
+    <div class="ai-brand"><div class="ai-avatar"><i class="fas fa-brain"></i></div><div><div class="ai-name">HydroAI</div><div class="ai-status"><span class="pulse-dot small green"></span>Online</div></div></div>
+    <button class="ai-close" onclick="toggleAI()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="ai-messages" id="ai-messages"></div>
+  <div class="ai-suggestions" id="ai-suggestions"></div>
+  <div class="ai-input-row">
+    <input type="text" id="ai-input" class="ai-input" placeholder="Ask about water quality, parameters, anomalies…" onkeypress="if(event.key==='Enter')sendAIMessage()"/>
+    <button class="ai-send" onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- STATION DRAWER -->
+<div id="station-drawer" class="station-drawer">
+  <div class="drawer-overlay" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <h3 id="drawer-title">Station Details</h3>
+      <button class="drawer-close" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </div>
+</div>
+
+<!-- STATION COMPARE MODAL -->
+<div id="compare-modal" class="compare-modal">
+  <div class="compare-modal-overlay" onclick="closeCompareModal()"></div>
+  <div class="compare-modal-panel">
+    <div class="cmp-header">
+      <div>
+        <h2 class="cmp-title"><i class="fas fa-columns"></i> Station Parameter Comparison</h2>
+        <p class="cmp-sub">Side-by-side analysis of up to 4 monitoring stations</p>
+      </div>
+      <button class="cmp-close" onclick="closeCompareModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="compare-modal-body" id="compare-modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toasts" class="toasts"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/map.js"></script>
+<script src="js/views.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>
