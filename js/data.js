@@ -273,8 +273,8 @@ const MAINTENANCE_LOGS = {
 
 // ── BASEMAP OPTIONS ───────────────────────────────────────────────
 const BASEMAPS = {
-  'dark':      { url:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', name:'Dark (CartoDB)', attr:'© OpenStreetMap, CartoDB' },
-  'light':     { url:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', name:'Light (CartoDB)', attr:'© OpenStreetMap, CartoDB' },
+  'dark':      { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', name:'Dark (Esri)', attr:'© Esri, HERE, Garmin, © OpenStreetMap contributors' },
+  'light':     { url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', name:'Light (Esri)', attr:'© Esri, HERE, Garmin, © OpenStreetMap contributors' },
   'satellite': { url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', name:'Satellite (Esri)', attr:'© Esri, Maxar' },
   'osm':       { url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', name:'OpenStreetMap', attr:'© OpenStreetMap contributors' },
   'topo':      { url:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', name:'Topographic', attr:'© OpenTopoMap' },
